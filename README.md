@@ -174,7 +174,7 @@ AI-Data-Pipeline-Reliability/
 ### Step 1 – Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone git clone https://github.com/TwinkleMes/AI-Data-Pipeline-Reliability.git
 cd AI-Data-Pipeline-Reliability
 ```
 
