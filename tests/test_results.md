@@ -8,6 +8,8 @@
 
 **Python:** 3.14.0
 
+**Execution date:** 26 December 2026
+
 ## Results
 
 | Test Case | Result |
@@ -15,16 +17,22 @@
 | Dataset ingestion | PASSED |
 | Incident detection returns list | PASSED |
 | Incident structure validation | PASSED |
+| Partial pipeline load detection | PASSED |
+| Duplicate order detection | PASSED |
+| Payment mismatch detection | PASSED |
+| Schema drift detection | PASSED |
+| Late-arriving data detection | PASSED |
+| Data quality breach detection | PASSED |
 
 ## Summary
 
-- Total tests executed: 3
-- Passed: 3
+- Total tests executed: 9
+- Passed: 9
 - Failed: 0
-- Execution time: 1.11 seconds
+- Overall status: ALL TESTS PASSED
 
 ## Conclusion
 
-All three initial automated tests passed successfully. Dataset ingestion, incident detection and incident structure validation are functioning for the tested inputs.
+All nine automated tests passed successfully. The tests cover dataset ingestion, incident detection, incident structure validation and all six incident-detection rules.
 
-Further testing is required for reconciliation, recovery simulations, AI fallback and failure scenarios.
+These results confirm that the tested functionality works for the supplied test inputs. Additional acceptance testing is still required for replay idempotency, exact payment amount reconciliation, watermark/backfill behavior, AI fallback and recovery approval workflows.
