@@ -1,0 +1,353 @@
+NORTHSTAR – AI-POWERED DATA PIPELINE RELIABILITY PLATFORM
+Day 06 – Real-Time Model Hackathon
+Team: TEAM H
+Domain: Data Engineering and AI
+GitHub Repository: https://github.com/TwinkleMes/AI-Data-Pipeline-Reliability
+________________________________________
+1. Executive Summary
+NorthStar is a Python-based AI-powered data pipeline reliability platform designed to monitor e-commerce data pipelines, detect operational incidents, identify data quality issues, generate AI-assisted diagnoses, recommend recovery actions and verify recovery results.
+The platform combines deterministic incident detection, payment reconciliation, optional Generative AI, idempotent batch processing, watermark-based late-data analysis, human-approved recovery simulations and an interactive Streamlit dashboard.
+The primary objective is to improve data pipeline observability, reliability and data quality while ensuring that recovery operations remain controlled and auditable.
+2. Problem Statement
+Modern data engineering systems process large amounts of information from multiple sources. During ingestion and processing, several problems can occur:
+•	Partial pipeline failures.
+•	Duplicate records.
+•	Missing or inconsistent payment information.
+•	Unexpected schema changes.
+•	Late-arriving records.
+•	Data quality violations.
+These problems can affect reporting accuracy, business operations and decision-making.
+NorthStar addresses these challenges through automated incident detection, evidence-based diagnosis, controlled recovery and verification.
+3. Project Objectives
+The main objectives are:
+1.	Monitor data ingestion and pipeline execution.
+2.	Detect operational and data quality incidents.
+3.	Identify duplicate and inconsistent records.
+4.	Reconcile order and payment datasets.
+5.	Detect schema drift and potential late-arriving data.
+6.	Generate structured AI-assisted diagnoses.
+7.	Prevent duplicate batch processing.
+8.	Recommend safe recovery actions.
+9.	Maintain human approval and recovery audit records.
+10.	Verify recovery results through automated checks.
+4. Technology Stack
+Technology	Purpose
+Python	Core implementation
+Pandas	Data processing and analysis
+Streamlit	Interactive dashboard
+Generative AI / OpenAI API	Optional AI-assisted diagnosis
+JSON	Configuration and structured reports
+CSV	Dataset storage and recovery outputs
+Pytest	Automated testing
+Git and GitHub	Version control and collaboration
+5. System Architecture
+The NorthStar platform follows a modular data engineering workflow.
+1.	Source Data: E-commerce orders, payments, inventory and pipeline metadata.
+2.	Data Ingestion: Loads and inspects CSV and JSON datasets.
+3.	Incident Detection: Identifies pipeline failures and data quality issues.
+4.	AI Diagnosis: Generates structured root-cause analysis or deterministic fallback results.
+5.	Reconciliation: Compares order and payment records.
+6.	Reliability Controls: Handles duplicate batch replay and late-data analysis.
+7.	Human Approval: Allows recovery recommendations to be approved or rejected.
+8.	Recovery: Executes local recovery simulations.
+9.	Verification: Checks recovery results.
+10.	Dashboard: Displays monitoring, incidents, diagnosis and recovery information.
+5.1 NorthStar Architecture Diagram
+Paste the architecture diagram in the space below.
+ 
+Figure 1: End-to-end architecture of the NorthStar AI-Powered Data Pipeline Reliability Platform.
+6. Main Features and Implementation
+6.1 Data Ingestion
+The ingestion module loads multiple CSV and JSON datasets.
+Features:
+•	Loads nine CSV datasets.
+•	Loads two JSON configuration files.
+•	Inspects dataset schemas.
+•	Checks row counts and loading status.
+•	Records missing files and read errors.
+•	Generates an ingestion report.
+Output: recovery_output/ingestion_report.json
+6.2 Incident Detection
+NorthStar implements six deterministic incident categories.
+Incident	Description
+Partial Pipeline Load	Detects differences between source and loaded records.
+Duplicate Records	Identifies repeated order IDs in the target dataset.
+Payment Reconciliation Mismatch	Identifies payment inconsistencies and missing references.
+Schema Drift	Detects unexpected column or data type changes.
+Late-Arriving Data	Identifies potential records arriving behind the observed watermark.
+Data Quality Breach	Detects failed data quality rules.
+The incident detection module generates structured incident information for further diagnosis.
+6.3 Order and Payment Reconciliation
+The reconciliation module compares incoming order records with successful payment records.
+Implemented checks:
+•	Orders without successful payments.
+•	Duplicate successful payment records.
+•	Orphan payment references.
+•	Duplicate target order records.
+•	Invalid payment amounts.
+•	Invalid expected order amounts.
+•	Expected-versus-paid amount mismatches.
+Observed Reconciliation Results
+Latest local execution: 26 December 2026.
+Metric	Result
+Incoming order rows	500
+Unique order IDs	500
+Payment rows	482
+Successful payment rows	482
+Orders without successful payment	20
+Orphan successful payment references	0
+Duplicate successful payment rows	4
+Duplicate target order rows	40
+Successful payment total	187,730.0
+Successful payments with invalid amount	0
+Orders with invalid expected amount	3
+Amount mismatch count	24
+Total absolute payment variance	8,090.0
+Important calculation assumption: The current expected amount calculation uses:
+quantity × unit_price − discount
+This assumes that discount is a fixed currency amount per order line. The source dataset's discount definition should be confirmed before treating the mismatch count or variance as definitive financial impact.
+Generated reports include:
+•	reconciliation_report.json
+•	orders_without_successful_payment.csv
+•	duplicate_successful_payments.csv
+•	orphan_successful_payments.csv
+•	duplicate_target_orders.csv
+•	payment_amount_mismatches.csv
+•	invalid_payment_amounts.csv
+•	invalid_order_amounts.csv
+6.4 AI-Assisted Diagnosis
+The AI diagnosis module generates structured incident diagnoses.
+Each diagnosis can contain:
+•	Incident ID.
+•	Incident summary.
+•	Evidence references.
+•	Likely root cause.
+•	Recommended actions.
+•	Potential risks.
+•	Confidence score.
+The module supports structured JSON validation.
+A deterministic fallback mode is available when external AI configuration is unavailable.
+AI recommendations are advisory and do not directly execute SQL, shell commands or production pipeline changes.
+Output: recovery_output/ai_diagnosis_report.json
+6.5 Batch Idempotency
+The idempotency module prevents an already processed batch from being appended repeatedly.
+Implementation:
+•	Generates a SHA-256 fingerprint for the incoming batch.
+•	Maintains a processed-batch ledger.
+•	Checks whether the batch has already been processed.
+•	Skips replayed batches.
+•	Maintains a separate staged target copy.
+Observed replay verification:
+Metric	Result
+Replay status	SKIPPED_ALREADY_PROCESSED
+Rows added during replay	0
+Rows before replay	520
+Rows after replay	520
+Duplicate replay prevented	True
+This demonstrates that replaying the same batch does not add the same records again to the staged target.
+6.6 Watermark and Late-Arriving Data Analysis
+The watermark and backfill module compares incoming batch records with the existing target dataset.
+It:
+•	Determines the observed target watermark.
+•	Identifies potential late-arriving records.
+•	Separates invalid date records.
+•	Generates a backfill candidate file.
+•	Stores watermark state and processing information.
+Observed execution:
+Metric	Result
+Observed watermark	2026-12-26
+Batch rows	500
+Target rows	340
+Late-record candidates	179
+Invalid date records	1
+Original data modified	False
+The module generates a staging file for potential backfill candidates. It does not automatically update the original target dataset or advance a production watermark checkpoint.
+6.7 Recovery Simulations
+Two local recovery simulations are implemented.
+1. Target Order Deduplication
+•	Identifies duplicate order IDs.
+•	Creates a separate deduplicated output.
+•	Preserves the original target dataset.
+Observed results:
+Metric	Before	After
+Total rows	340	320
+Duplicate rows	40	0
+Unique order IDs	320	320
+2. Invalid Order Quarantine
+•	Identifies invalid order records.
+•	Separates valid and invalid records.
+•	Stores invalid records in a quarantine file.
+Observed results:
+Metric	Result
+Original batch rows	500
+Valid rows	493
+Quarantined rows	7
+Total rows after split	500
+Row count reconciles	True
+Original input datasets remain unchanged.
+6.8 Human Approval and Audit Trail
+NorthStar includes a human approval workflow for recovery operations.
+•	Recovery can be approved or rejected.
+•	Rejected operations are not executed.
+•	Approved operations generate recovery outputs.
+•	Before-and-after metrics are recorded.
+•	Audit entries include operation details and timestamps.
+The audit file is:
+recovery_output/recovery_audit.json
+This ensures recovery decisions remain traceable and controlled.
+6.9 Verification
+The verification module checks recovery output correctness.
+It verifies:
+•	Duplicate records are removed from the deduplicated staging output.
+•	Valid and quarantined rows reconcile to the original batch count.
+Output: recovery_output/verification_report.json
+7. Streamlit Dashboard
+The project includes an interactive Streamlit dashboard.
+Dashboard sections:
+1.	Executive Overview.
+2.	Pipeline Monitoring.
+3.	Incident Management.
+4.	AI Diagnosis.
+5.	Reconciliation.
+6.	Recovery Center.
+7.	Verification Center.
+The dashboard provides a consolidated interface for reviewing pipeline status, incidents, diagnosis, reconciliation and recovery information.
+To launch:
+streamlit run app.py
+Local address: http://localhost:8501
+8. Testing and Validation
+Automated tests are implemented using Pytest.
+Command:
+python -m pytest -v
+Latest Test Results
+Test Category	Result
+Dataset ingestion	PASSED
+Incident detection	PASSED
+Incident structure validation	PASSED
+Partial pipeline load	PASSED
+Duplicate detection	PASSED
+Payment reference mismatch	PASSED
+Schema drift	PASSED
+Late-arriving data	PASSED
+Data quality breach	PASSED
+Final automated test result: 9 passed, 0 failed.
+Additional manual module-level checks were performed for:
+•	Duplicate batch replay prevention.
+•	Watermark and backfill candidate generation.
+•	Payment amount reconciliation.
+•	Deterministic AI fallback.
+•	Recovery approval and rejection.
+•	Recovery before-and-after verification.
+The automated test suite does not yet cover every manual acceptance workflow.
+9. Project Folder Structure
+AI-Data-Pipeline-Reliability/
+│
+├── data/
+│   ├── orders_batch.csv
+│   ├── orders_target.csv
+│   ├── orders_schema_drift.csv
+│   ├── payments_batch.csv
+│   ├── inventory_snapshot.csv
+│   ├── pipeline_runs.csv
+│   ├── pipeline_tasks.csv
+│   ├── pipeline_logs.csv
+│   ├── data_quality_results.csv
+│   ├── pipeline_config.json
+│   └── schema_contract.json
+│
+├── src/
+│   ├── ingestion.py
+│   ├── incident_detection.py
+│   ├── reconciliation.py
+│   ├── ai_diagnosis.py
+│   ├── recovery.py
+│   ├── verification.py
+│   ├── idempotency.py
+│   └── watermark_backfill.py
+│
+├── tests/
+│   ├── test_pipeline.py
+│   └── test_results.md
+│
+├── architecture/
+│   ├── create_architecture.py
+│   └── architecture.png
+│
+├── screenshots/
+│
+├── reports/
+│   ├── project_report.md
+│   ├── incident_report.md
+│   ├── business_impact.md
+│   └── individual_contributions.md
+│
+├── recovery_output/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+10. Installation and Setup
+Step 1: Clone the repository
+git clone https://github.com/TwinkleMes/AI-Data-Pipeline-Reliability.git
+cd AI-Data-Pipeline-Reliability
+Step 2: Create a virtual environment
+python -m venv .venv
+Step 3: Activate the environment
+Windows PowerShell:
+.venv\Scripts\Activate.ps1
+Step 4: Install dependencies
+pip install -r requirements.txt
+11. Running the Project
+Run the modules from the project root directory.
+python src/ingestion.py
+python src/incident_detection.py
+python src/reconciliation.py
+python src/ai_diagnosis.py
+python src/idempotency.py
+python src/watermark_backfill.py
+python src/recovery.py
+python src/verification.py
+Run automated tests:
+python -m pytest -v
+Launch the dashboard:
+streamlit run app.py
+12. Team Responsibility Allocation
+Member	Assigned Responsibility
+Kaviya	Data Engineering
+Pujitha	SQL and Testing
+Twinkle Meska	AI Engineering
+Trisha	Dashboard and Recovery
+All team members contribute to integration and final project delivery.
+For detailed task allocation, refer to:
+reports/individual_contributions.md
+13. Safety and Reliability
+The project follows these safety principles:
+•	Original input datasets are preserved.
+•	Recovery operations use separate output files.
+•	Human approval is required before recovery execution.
+•	Approval and rejection decisions are recorded.
+•	AI recommendations do not directly execute operational changes.
+•	Verification checks validate recovery results.
+14. Limitations and Future Enhancements
+Current Limitations
+•	Watermark analysis generates backfill candidates but does not execute a production backfill.
+•	Payment amount validation depends on confirming the source discount definition.
+•	Automated tests do not cover every manual acceptance workflow.
+•	The project currently uses local CSV and JSON files rather than a production cloud pipeline.
+Future Enhancements
+•	Integrate cloud storage and data warehouses.
+•	Add real-time pipeline monitoring and alerting.
+•	Implement production watermark advancement and controlled backfill.
+•	Expand automated acceptance testing.
+•	Add role-based approval and access control.
+•	Improve AI-assisted root-cause analysis.
+15. Conclusion
+NorthStar demonstrates an integrated approach to improving e-commerce data pipeline reliability through Python-based ingestion, deterministic incident detection, AI-assisted diagnosis, payment reconciliation, batch replay protection, late-data analysis, human-approved recovery simulations and verification.
+The platform combines automated reliability checks with human oversight to help identify pipeline issues, understand their potential causes and perform controlled recovery operations.
+It provides a practical prototype for improving data observability, operational reliability and data quality in modern data engineering environments.
+________________________________________
+Project: NorthStar – AI-Powered Data Pipeline Reliability Platform
+Hackathon: Day 06 – Real-Time Model Hackathon
+Domain: Data Engineering and AI
+
