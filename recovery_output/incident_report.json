@@ -1,0 +1,119 @@
+[
+    {
+        "incident_id": "INC-01",
+        "title": "Partial Pipeline Load",
+        "severity": "CRITICAL",
+        "status": "DETECTED",
+        "description": "The pipeline did not load all expected source records.",
+        "evidence": [
+            "Run ID: RUN001",
+            "Pipeline status: FAILED",
+            "Source records: 500",
+            "Loaded records: 320",
+            "Processed records: 500",
+            "Failed tasks: ['load']"
+        ],
+        "metrics": {
+            "source_count": 500,
+            "loaded_count": 320,
+            "missing_records": 180,
+            "load_completion_percentage": 64.0
+        },
+        "recommended_action": "Inspect the failed task and target batch. Stage and validate the missing records before requesting an approved restart."
+    },
+    {
+        "incident_id": "INC-02",
+        "title": "Duplicate Orders in Target",
+        "severity": "HIGH",
+        "status": "DETECTED",
+        "description": "The target dataset contains repeated order business keys.",
+        "evidence": [
+            "Target rows: 340",
+            "Rows involved in duplicates: 40",
+            "Duplicate order IDs: ['ORD0001', 'ORD0002', 'ORD0003', 'ORD0004', 'ORD0005', 'ORD0006', 'ORD0007', 'ORD0008', 'ORD0009', 'ORD0010', 'ORD0011', 'ORD0012', 'ORD0013', 'ORD0014', 'ORD0015', 'ORD0016', 'ORD0017', 'ORD0018', 'ORD0019', 'ORD0020']"
+        ],
+        "metrics": {
+            "target_rows": 340,
+            "duplicate_rows": 40,
+            "unique_duplicate_order_ids": 20
+        },
+        "recommended_action": "Review duplicate records and deduplicate a staging copy using order_id. Preserve the raw target and require approval."
+    },
+    {
+        "incident_id": "INC-03",
+        "title": "Payment Reconciliation Mismatch",
+        "severity": "HIGH",
+        "status": "DETECTED",
+        "description": "Order and successful payment references do not reconcile.",
+        "evidence": [
+            "Incoming orders: 500",
+            "Successful payment records: 482",
+            "Orders without successful payment: ['ORD0481', 'ORD0482', 'ORD0483', 'ORD0484', 'ORD0485', 'ORD0486', 'ORD0487', 'ORD0488', 'ORD0489', 'ORD0490', 'ORD0491', 'ORD0492', 'ORD0493', 'ORD0494', 'ORD0495', 'ORD0496', 'ORD0497', 'ORD0498', 'ORD0499', 'ORD0500']",
+            "Orders with repeated successful payments: ['ORD0001', 'ORD0002']",
+            "Payments referencing unknown orders: []"
+        ],
+        "metrics": {
+            "order_count": 500,
+            "successful_payment_count": 482,
+            "orders_without_successful_payment": 20,
+            "duplicate_payment_order_ids": 2,
+            "orphan_payment_references": 0
+        },
+        "recommended_action": "Reconcile payment references by order_id. Investigate missing, duplicate and orphan payment records before financial reporting."
+    },
+    {
+        "incident_id": "INC-04",
+        "title": "Schema Drift Detected",
+        "severity": "HIGH",
+        "status": "DETECTED",
+        "description": "The incoming schema differs from the baseline orders schema.",
+        "evidence": [
+            "Added columns: ['event_date']",
+            "Removed columns: ['order_date']"
+        ],
+        "metrics": {
+            "added_columns": [
+                "event_date"
+            ],
+            "removed_columns": [
+                "order_date"
+            ],
+            "type_changes": []
+        },
+        "recommended_action": "Compare the changed schema with the schema contract. Validate renames and types before applying a compatibility mapping."
+    },
+    {
+        "incident_id": "INC-05",
+        "title": "Potential Late-Arriving Records",
+        "severity": "MEDIUM",
+        "status": "DETECTED",
+        "description": "Incoming records are absent from the target and have dates at or before the latest date currently loaded in the target. This is a potential late-data signal, not proof of lateness.",
+        "evidence": [
+            "Target date watermark: 2026-12-26 00:00:00",
+            "Potential late records: 179",
+            "Example order IDs: ['ORD0321', 'ORD0322', 'ORD0323', 'ORD0324', 'ORD0325', 'ORD0326', 'ORD0327', 'ORD0328', 'ORD0329', 'ORD0330', 'ORD0331', 'ORD0332', 'ORD0333', 'ORD0334', 'ORD0335', 'ORD0336', 'ORD0337', 'ORD0338', 'ORD0339', 'ORD0340']"
+        ],
+        "metrics": {
+            "target_watermark": "2026-12-26 00:00:00",
+            "potential_late_records": 179
+        },
+        "recommended_action": "Verify the source event timestamps and ingestion history. If confirmed, backfill the missing records in a controlled staging batch."
+    },
+    {
+        "incident_id": "INC-06",
+        "title": "Data Quality Threshold Breach",
+        "severity": "HIGH",
+        "status": "DETECTED",
+        "description": "One or more data quality rules are marked as failed.",
+        "evidence": [
+            "Rule: negative_quantity; Checked: 500; Failed: 3",
+            "Rule: missing_product_id; Checked: 500; Failed: 3",
+            "Rule: invalid_date; Checked: 500; Failed: 1"
+        ],
+        "metrics": {
+            "failed_quality_rules": 3,
+            "total_failed_records_reported": 7
+        },
+        "recommended_action": "Quarantine invalid records in a separate output, investigate the failed rules and validate the clean dataset before loading."
+    }
+]

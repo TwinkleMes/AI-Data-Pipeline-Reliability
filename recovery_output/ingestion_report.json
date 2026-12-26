@@ -1,0 +1,153 @@
+{
+    "summary": {
+        "total_expected_csv_datasets": 9,
+        "successfully_read_csv_datasets": 9,
+        "missing_csv_datasets": 0,
+        "csv_read_errors": 0,
+        "json_files_loaded": 2
+    },
+    "datasets": [
+        {
+            "dataset": "orders_batch.csv",
+            "status": "LOADED",
+            "rows": 500,
+            "columns": 8,
+            "column_names": [
+                "order_id",
+                "customer_id",
+                "product_id",
+                "order_date",
+                "quantity",
+                "unit_price",
+                "discount",
+                "source_system"
+            ]
+        },
+        {
+            "dataset": "orders_target.csv",
+            "status": "LOADED",
+            "rows": 340,
+            "columns": 8,
+            "column_names": [
+                "order_id",
+                "customer_id",
+                "product_id",
+                "order_date",
+                "quantity",
+                "unit_price",
+                "discount",
+                "source_system"
+            ]
+        },
+        {
+            "dataset": "orders_schema_drift.csv",
+            "status": "LOADED",
+            "rows": 500,
+            "columns": 8,
+            "column_names": [
+                "order_id",
+                "customer_id",
+                "product_id",
+                "event_date",
+                "quantity",
+                "unit_price",
+                "discount",
+                "source_system"
+            ]
+        },
+        {
+            "dataset": "payments_batch.csv",
+            "status": "LOADED",
+            "rows": 482,
+            "columns": 5,
+            "column_names": [
+                "payment_id",
+                "order_id",
+                "amount",
+                "payment_status",
+                "payment_time"
+            ]
+        },
+        {
+            "dataset": "inventory_snapshot.csv",
+            "status": "LOADED",
+            "rows": 50,
+            "columns": 4,
+            "column_names": [
+                "product_id",
+                "snapshot_date",
+                "available_quantity",
+                "warehouse_id"
+            ]
+        },
+        {
+            "dataset": "pipeline_runs.csv",
+            "status": "LOADED",
+            "rows": 1,
+            "columns": 9,
+            "column_names": [
+                "run_id",
+                "pipeline_name",
+                "start_time",
+                "end_time",
+                "status",
+                "source_count",
+                "processed_count",
+                "rejected_count",
+                "loaded_count"
+            ]
+        },
+        {
+            "dataset": "pipeline_tasks.csv",
+            "status": "LOADED",
+            "rows": 3,
+            "columns": 7,
+            "column_names": [
+                "run_id",
+                "task_id",
+                "task_name",
+                "task_status",
+                "duration_seconds",
+                "rows_read",
+                "rows_written"
+            ]
+        },
+        {
+            "dataset": "pipeline_logs.csv",
+            "status": "LOADED",
+            "rows": 6,
+            "columns": 6,
+            "column_names": [
+                "timestamp",
+                "run_id",
+                "stage",
+                "severity",
+                "error_code",
+                "message"
+            ]
+        },
+        {
+            "dataset": "data_quality_results.csv",
+            "status": "LOADED",
+            "rows": 3,
+            "columns": 5,
+            "column_names": [
+                "run_id",
+                "rule_name",
+                "checked_count",
+                "failed_count",
+                "status"
+            ]
+        }
+    ],
+    "configurations": [
+        {
+            "file": "pipeline_config.json",
+            "status": "LOADED"
+        },
+        {
+            "file": "schema_contract.json",
+            "status": "LOADED"
+        }
+    ]
+}
