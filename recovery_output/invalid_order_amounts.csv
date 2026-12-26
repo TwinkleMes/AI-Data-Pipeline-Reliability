@@ -1,0 +1,4 @@
+order_id,customer_id,product_id,order_date,quantity,unit_price,discount,source_system,expected_amount
+ORD0480,C080,P030,2026-12-26,-1,100,0,web,-100
+ORD0481,C081,P031,2026-12-26,-1,110,0,web,-110
+ORD0482,C082,P032,2026-12-26,-1,120,0,web,-120

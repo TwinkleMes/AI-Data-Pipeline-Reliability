@@ -51,5 +51,46 @@
         },
         "execution_status": "COMPLETED",
         "details": "Invalid records separated into quarantine. Original data preserved."
+    },
+    {
+        "audit_id": "REC-003",
+        "operation": "DEDUPLICATE_TARGET",
+        "approved_by": null,
+        "approval_status": "REJECTED",
+        "timestamp_utc": "2026-12-26T09:06:27.136332+00:00",
+        "input_file": "orders_target.csv",
+        "output_files": [],
+        "before_metrics": {
+            "rows_before": 340,
+            "duplicate_rows_before": 40,
+            "unique_order_ids_before": 320
+        },
+        "after_metrics": {},
+        "execution_status": "NOT_EXECUTED",
+        "details": "Human approval was not granted."
+    },
+    {
+        "audit_id": "REC-004",
+        "operation": "DEDUPLICATE_TARGET",
+        "approved_by": "LOCAL_DEMO_USER",
+        "approval_status": "APPROVED",
+        "timestamp_utc": "2026-12-26T09:07:10.682750+00:00",
+        "input_file": "orders_target.csv",
+        "output_files": [
+            "orders_target_deduplicated.csv"
+        ],
+        "before_metrics": {
+            "rows_before": 340,
+            "duplicate_rows_before": 40,
+            "unique_order_ids_before": 320
+        },
+        "after_metrics": {
+            "rows_after": 320,
+            "duplicate_rows_after": 0,
+            "unique_order_ids_after": 320,
+            "rows_removed": 20
+        },
+        "execution_status": "COMPLETED",
+        "details": "Created a deduplicated staging copy. Original data preserved."
     }
 ]

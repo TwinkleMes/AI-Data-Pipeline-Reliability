@@ -10,12 +10,18 @@
         "duplicate_successful_payment_rows": 4,
         "duplicate_target_order_rows": 40,
         "successful_payment_total": 187730.0,
-        "successful_payments_with_invalid_amount": 0
+        "successful_payments_with_invalid_amount": 0,
+        "orders_with_invalid_expected_amount": 3,
+        "amount_mismatch_count": 24,
+        "total_absolute_payment_variance": 8090.0
     },
     "exception_files": {
         "orders_without_successful_payment.csv": 20,
         "duplicate_successful_payments.csv": 4,
         "orphan_successful_payments.csv": 0,
-        "duplicate_target_orders.csv": 40
+        "duplicate_target_orders.csv": 40,
+        "payment_amount_mismatches.csv": 24,
+        "invalid_payment_amounts.csv": 0,
+        "invalid_order_amounts.csv": 3
     }
 }

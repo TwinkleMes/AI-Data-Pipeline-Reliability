@@ -1,0 +1,9 @@
+{
+    "watermark": "2026-12-26",
+    "batch_rows": 500,
+    "target_rows": 340,
+    "late_records_found": 179,
+    "invalid_date_records": 1,
+    "backfill_file": "C:\\Users\\SELZ\\Downloads\\AI-Data-Pipeline-Reliability\\AI-Data-Pipeline-Reliability\\recovery_output\\late_orders_backfill.csv",
+    "raw_data_modified": false
+}

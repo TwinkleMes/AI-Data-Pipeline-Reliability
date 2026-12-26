@@ -1,0 +1,5 @@
+{
+    "watermark_column": "order_date",
+    "watermark_value": "2026-12-26",
+    "backfill_records_found": 179
+}

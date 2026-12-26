@@ -1,0 +1,8 @@
+{
+    "batch_fingerprint": "bd24a3e73857fdb1a02000cb2632409f1fe7086761706f954fa78820130582c2",
+    "status": "SKIPPED_ALREADY_PROCESSED",
+    "rows_before": 520,
+    "rows_added": 0,
+    "rows_after": 520,
+    "duplicate_batch_replay_prevented": true
+}
