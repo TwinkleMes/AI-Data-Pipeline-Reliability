@@ -130,6 +130,7 @@ AI-Data-Pipeline-Reliability/
 │   ├── orders_target.csv
 │   ├── orders_schema_drift.csv
 │   ├── payments_batch.csv
+│   ├── orders_schema_drift.csv
 │   ├── inventory_snapshot.csv
 │   ├── pipeline_runs.csv
 │   ├── pipeline_tasks.csv
@@ -144,7 +145,9 @@ AI-Data-Pipeline-Reliability/
 │   ├── reconciliation.py
 │   ├── ai_diagnosis.py
 │   ├── recovery.py
-│   └── verification.py
+│   ├── verification.py
+│   ├── idempotency.py
+│   └── watermark_backfill.py
 │
 ├── tests/
 │   ├── test_pipeline.py
