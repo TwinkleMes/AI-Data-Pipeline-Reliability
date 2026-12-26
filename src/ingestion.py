@@ -225,9 +225,31 @@ def run_ingestion():
     return datasets, configs, report
 
 
+
+
+
 # --------------------------------------------------
 # RUN DIRECTLY
 # --------------------------------------------------
 
+
+def inspect_dataset_schemas():
+    datasets, _, _ = run_ingestion()
+
+    print("\n" + "=" * 60)
+    print("NORTHSTAR - DATASET SCHEMA INSPECTION")
+    print("=" * 60)
+
+    for dataset_name, df in datasets.items():
+        print(f"\n{dataset_name.upper()}")
+        print("-" * 45)
+
+        print("Rows:", len(df))
+        print("Columns:")
+
+        for column in df.columns:
+            print(f"  - {column}: {df[column].dtype}")
+
+
 if __name__ == "__main__":
-    run_ingestion()
+    inspect_dataset_schemas()
