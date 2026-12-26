@@ -1,0 +1,55 @@
+[
+    {
+        "audit_id": "REC-001",
+        "operation": "DEDUPLICATE_TARGET",
+        "approved_by": "LOCAL_DEMO_USER",
+        "approval_status": "APPROVED",
+        "timestamp_utc": "2026-12-26T07:32:21.511203+00:00",
+        "input_file": "orders_target.csv",
+        "output_files": [
+            "orders_target_deduplicated.csv"
+        ],
+        "before_metrics": {
+            "rows_before": 340,
+            "duplicate_rows_before": 40,
+            "unique_order_ids_before": 320
+        },
+        "after_metrics": {
+            "rows_after": 320,
+            "duplicate_rows_after": 0,
+            "unique_order_ids_after": 320,
+            "rows_removed": 20
+        },
+        "execution_status": "COMPLETED",
+        "details": "Created a deduplicated staging copy. Original data preserved."
+    },
+    {
+        "audit_id": "REC-002",
+        "operation": "QUARANTINE_INVALID_ORDERS",
+        "approved_by": "LOCAL_DEMO_USER",
+        "approval_status": "APPROVED",
+        "timestamp_utc": "2026-12-26T07:32:52.556924+00:00",
+        "input_file": "orders_batch.csv",
+        "output_files": [
+            "orders_validated.csv",
+            "orders_quarantine.csv"
+        ],
+        "before_metrics": {
+            "rows_before": 500,
+            "invalid_order_ids": 0,
+            "missing_customer_ids": 0,
+            "missing_product_ids": 3,
+            "invalid_dates": 1,
+            "invalid_quantities": 3,
+            "invalid_rows": 7
+        },
+        "after_metrics": {
+            "valid_rows": 493,
+            "quarantined_rows": 7,
+            "rows_after_split": 500,
+            "row_count_reconciles": true
+        },
+        "execution_status": "COMPLETED",
+        "details": "Invalid records separated into quarantine. Original data preserved."
+    }
+]

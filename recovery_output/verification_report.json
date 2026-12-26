@@ -1,0 +1,25 @@
+{
+    "total_tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "not_run": 0,
+    "results": [
+        {
+            "test": "Duplicate Removal",
+            "original_rows": 340,
+            "recovered_rows": 320,
+            "duplicate_rows_after": 0,
+            "rows_removed": 20,
+            "status": "PASS"
+        },
+        {
+            "test": "Invalid Record Quarantine",
+            "original_rows": 500,
+            "valid_rows": 493,
+            "quarantined_rows": 7,
+            "recovered_total": 500,
+            "row_count_reconciles": true,
+            "status": "PASS"
+        }
+    ]
+}

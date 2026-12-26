@@ -1,0 +1,149 @@
+[
+    {
+        "incident_id": "INC-01",
+        "summary": "The pipeline did not load all expected source records.",
+        "evidence_refs": [
+            "Run ID: RUN001",
+            "Pipeline status: FAILED",
+            "Source records: 500",
+            "Loaded records: 320",
+            "Processed records: 500"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Inspect the failed task and target batch. Stage and validate the missing records before requesting an approved restart.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    },
+    {
+        "incident_id": "INC-02",
+        "summary": "The target dataset contains repeated order business keys.",
+        "evidence_refs": [
+            "Target rows: 340",
+            "Rows involved in duplicates: 40",
+            "Duplicate order IDs: ['ORD0001', 'ORD0002', 'ORD0003', 'ORD0004', 'ORD0005', 'ORD0006', 'ORD0007', 'ORD0008', 'ORD0009', 'ORD0010', 'ORD0011', 'ORD0012', 'ORD0013', 'ORD0014', 'ORD0015', 'ORD0016', 'ORD0017', 'ORD0018', 'ORD0019', 'ORD0020']"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Review duplicate records and deduplicate a staging copy using order_id. Preserve the raw target and require approval.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    },
+    {
+        "incident_id": "INC-03",
+        "summary": "Order and successful payment references do not reconcile.",
+        "evidence_refs": [
+            "Incoming orders: 500",
+            "Successful payment records: 482",
+            "Orders without successful payment: ['ORD0481', 'ORD0482', 'ORD0483', 'ORD0484', 'ORD0485', 'ORD0486', 'ORD0487', 'ORD0488', 'ORD0489', 'ORD0490', 'ORD0491', 'ORD0492', 'ORD0493', 'ORD0494', 'ORD0495', 'ORD0496', 'ORD0497', 'ORD0498', 'ORD0499', 'ORD0500']",
+            "Orders with repeated successful payments: ['ORD0001', 'ORD0002']",
+            "Payments referencing unknown orders: []"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Reconcile payment references by order_id. Investigate missing, duplicate and orphan payment records before financial reporting.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    },
+    {
+        "incident_id": "INC-04",
+        "summary": "The incoming schema differs from the baseline orders schema.",
+        "evidence_refs": [
+            "Added columns: ['event_date']",
+            "Removed columns: ['order_date']"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Compare the changed schema with the schema contract. Validate renames and types before applying a compatibility mapping.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    },
+    {
+        "incident_id": "INC-05",
+        "summary": "Incoming records are absent from the target and have dates at or before the latest date currently loaded in the target. This is a potential late-data signal, not proof of lateness.",
+        "evidence_refs": [
+            "Target date watermark: 2026-12-26 00:00:00",
+            "Potential late records: 179",
+            "Example order IDs: ['ORD0321', 'ORD0322', 'ORD0323', 'ORD0324', 'ORD0325', 'ORD0326', 'ORD0327', 'ORD0328', 'ORD0329', 'ORD0330', 'ORD0331', 'ORD0332', 'ORD0333', 'ORD0334', 'ORD0335', 'ORD0336', 'ORD0337', 'ORD0338', 'ORD0339', 'ORD0340']"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Verify the source event timestamps and ingestion history. If confirmed, backfill the missing records in a controlled staging batch.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    },
+    {
+        "incident_id": "INC-06",
+        "summary": "One or more data quality rules are marked as failed.",
+        "evidence_refs": [
+            "Rule: negative_quantity; Checked: 500; Failed: 3",
+            "Rule: missing_product_id; Checked: 500; Failed: 3",
+            "Rule: invalid_date; Checked: 500; Failed: 1"
+        ],
+        "likely_cause": "The observed metrics and pipeline evidence indicate a possible operational or data consistency problem. Further investigation is required to confirm the root cause.",
+        "recommended_actions": [
+            "Quarantine invalid records in a separate output, investigate the failed rules and validate the clean dataset before loading.",
+            "Preserve original input data.",
+            "Validate the proposed changes in a separate staging area.",
+            "Require human approval before recovery."
+        ],
+        "risks": [
+            "Recovery without validation may introduce duplicate records.",
+            "Incorrect changes may affect downstream analytics.",
+            "The available evidence may not establish the complete root cause."
+        ],
+        "confidence": 0.7,
+        "diagnosis_mode": "DETERMINISTIC_FALLBACK",
+        "requires_human_review": true
+    }
+]
