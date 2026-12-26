@@ -1,0 +1,4 @@
+run_id,task_id,task_name,task_status,duration_seconds,rows_read,rows_written
+RUN001,T01,ingest,SUCCESS,60,500,500
+RUN001,T02,transform,SUCCESS,120,500,500
+RUN001,T03,load,FAILED,420,500,320

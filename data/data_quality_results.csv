@@ -1,0 +1,4 @@
+run_id,rule_name,checked_count,failed_count,status
+RUN001,negative_quantity,500,3,FAIL
+RUN001,missing_product_id,500,3,FAIL
+RUN001,invalid_date,500,1,FAIL

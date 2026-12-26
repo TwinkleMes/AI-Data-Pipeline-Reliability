@@ -1,0 +1,2 @@
+run_id,pipeline_name,start_time,end_time,status,source_count,processed_count,rejected_count,loaded_count
+RUN001,NorthStar_Daily,2026-12-26 08:00:00,2026-12-26 08:10:00,FAILED,500,500,0,320

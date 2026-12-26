@@ -1,0 +1,7 @@
+timestamp,run_id,stage,severity,error_code,message
+2026-12-26 08:03:00,RUN001,load,ERROR,PARTIAL_LOAD,Only 320 of 500 source rows loaded
+2026-12-26 08:04:00,RUN001,retry,WARN,RETRY_TIMEOUT,Batch replayed after timeout; duplicate order IDs observed
+2026-12-26 08:05:00,RUN001,reconciliation,ERROR,PAYMENT_MISMATCH,Successful payments require reconciliation
+2026-12-26 08:06:00,RUN001,schema,WARN,SCHEMA_DRIFT,Incoming order_date renamed to event_date in alternate batch
+2026-12-26 08:07:00,RUN001,watermark,WARN,LATE_DATA,Earlier event dates detected
+2026-12-26 08:08:00,RUN001,quality,ERROR,DQ_THRESHOLD,Invalid records detected

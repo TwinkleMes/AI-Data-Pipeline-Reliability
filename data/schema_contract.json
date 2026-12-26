@@ -1,0 +1,12 @@
+{
+  "orders_batch.csv": {
+    "order_id": "string",
+    "customer_id": "string",
+    "product_id": "string",
+    "order_date": "date",
+    "quantity": "integer",
+    "unit_price": "number",
+    "discount": "number",
+    "source_system": "string"
+  }
+}
